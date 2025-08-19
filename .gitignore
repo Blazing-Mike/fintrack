@@ -1,0 +1,25 @@
+node_modules
+.kiro
+.vscode
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+/public/sw.js
+
+# vercel
+.vercel
+
+.eslintcache
+
+.env*.local
+
+.npmrc
+
+*storybook.log
+certificates
+
+next-env.d.ts

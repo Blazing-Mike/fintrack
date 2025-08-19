@@ -1,0 +1,130 @@
+.summary-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease-in-out;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.summary-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary-blue), var(--success-green));
+  transform: scaleX(0);
+  transition: transform 0.2s ease-in-out;
+}
+
+.summary-card:hover {
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.15);
+  transform: translateY(-2px);
+  border-color: var(--primary-blue);
+}
+
+.summary-card:hover::before {
+  transform: scaleX(1);
+}
+
+.summary-card:focus-within {
+  outline: 2px solid var(--primary-blue);
+  outline-offset: 2px;
+}
+
+.summary-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-sm);
+}
+
+.summary-card-title {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.summary-card-menu {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  padding: var(--spacing-xs);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  opacity: 0.7;
+}
+
+.summary-card-menu:hover {
+  background-color: var(--primary-blue);
+  color: white;
+  opacity: 1;
+  transform: scale(1.1);
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+}
+
+.summary-card-menu:focus-visible {
+  outline: 2px solid var(--primary-blue);
+  outline-offset: 2px;
+  opacity: 1;
+}
+
+.summary-card:hover .summary-card-menu {
+  opacity: 1;
+}
+
+.summary-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.summary-card-value {
+  font-size: var(--font-size-2xl);
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.2;
+  transition: all 0.2s ease-in-out;
+}
+
+.summary-card:hover .summary-card-value {
+  color: var(--primary-blue);
+  transform: scale(1.02);
+}
+
+.summary-card-change {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.summary-card-change.positive {
+  color: var(--success-green);
+}
+
+.summary-card-change.negative {
+  color: var(--danger-red);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .summary-card {
+    padding: var(--spacing-sm);
+  }
+
+  .summary-card-value {
+    font-size: var(--font-size-xl);
+  }
+}

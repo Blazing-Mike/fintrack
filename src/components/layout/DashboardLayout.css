@@ -1,0 +1,75 @@
+/* Dashboard Layout Styles */
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+}
+
+/* Sidebar styles are now in Sidebar.css */
+
+/* Main Content Area */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0; /* Prevents flex item from overflowing */
+}
+
+/* Top Header styles are now in TopHeader.css */
+
+/* Content Area */
+.content-area {
+  flex: 1;
+  padding: var(--spacing-md);
+  overflow-y: auto;
+}
+
+/* Responsive Design - Mobile First Approach */
+
+/* Small screens (mobile) */
+@media (max-width: 640px) {
+  .dashboard-layout {
+    flex-direction: column;
+  }
+
+  .content-area {
+    padding: var(--spacing-sm);
+  }
+}
+
+/* Medium screens (tablet) */
+@media (min-width: 641px) and (max-width: 768px) {
+  .content-area {
+    padding: var(--spacing-md);
+  }
+}
+
+/* Large screens (desktop) */
+@media (min-width: 769px) {
+  .content-area {
+    padding: var(--spacing-md);
+  }
+}
+
+/* Extra large screens */
+@media (min-width: 1280px) {
+  .content-area {
+    padding: var(--spacing-lg);
+  }
+}
+
+/* Smooth transitions for responsive changes */
+.main-content,
+.content-area {
+  transition: all 0.3s ease-in-out;
+}
+
+/* High contrast mode support is now handled in individual components */
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .main-content,
+  .content-area {
+    transition: none;
+  }
+}
